@@ -1,0 +1,19 @@
+name: Rename homepage to index.html
+on:
+  push:
+    paths:
+      - '.github/workflows/rename-to-index.yml'
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git mv ronald-s-custom-window-coverings.html index.html
+          git commit -m "Rename homepage to index.html"
+          git push
